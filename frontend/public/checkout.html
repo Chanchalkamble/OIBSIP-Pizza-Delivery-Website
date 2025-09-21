@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Pizza Delivery App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Checkout</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <span id="auth-links">
+        <a href="login.html" id="login-link">Login</a>
+        <a href="register.html" id="register-link">Register</a>
+      </span>
+      <span id="user-info" style="display:none;">
+        Welcome, <span id="username"></span> |
+        <button id="logoutBtn" class="btn">Logout</button>
+      </span>
+    </nav>
+  </header>
+
+  <section class="container">
+    <h2>Order Summary</h2>
+    <div id="checkoutItems"></div>
+    <h3 id="checkoutTotal"></h3>
+    <button id="placeOrderBtn" class="btn">Place Order</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Pizza Delivery App</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/auth.js"></script>
+  <script>
+    // ✅ Ensure user is logged in
+    const loggedInUser = JSON.parse(localStorage.getItem("user"));
+    if (!loggedInUser) {
+      alert("⚠️ You must be logged in to checkout!");
+      window.location.href = "login.html";
+    }
+
+    const checkoutCart = JSON.parse(localStorage.getItem("checkoutCart")) || [];
+    const checkoutItemsDiv = document.getElementById("checkoutItems");
+    const checkoutTotalEl = document.getElementById("checkoutTotal");
+
+    let total = 0;
+    if (checkoutCart.length === 0) {
+      checkoutItemsDiv.innerHTML = "<p>Your cart is empty. <a href='menu.html'>Go to Menu</a></p>";
+    } else {
+      checkoutCart.forEach(item => {
+        total += item.price * item.quantity;
+        checkoutItemsDiv.innerHTML += `
+          <div class="checkout-item" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <img src="${item.image}" alt="${item.name}" width="60" style="border-radius:8px;object-fit:cover;">
+            <span style="flex:1;">${item.name} (x${item.quantity})</span>
+            <span>₹${item.price * item.quantity}</span>
+          </div>
+        `;
+      });
+    }
+
+    checkoutTotalEl.innerText = "Total: ₹" + total;
+
+    // Place Order button
+    document.getElementById("placeOrderBtn").addEventListener("click", () => {
+      if (checkoutCart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      alert("🎉 Order placed successfully! Your delicious pizzas are on the way 🚚🍕");
+
+      // Clear cart
+      localStorage.removeItem("cart");
+      localStorage.removeItem("checkoutCart");
+
+      // Redirect to home
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

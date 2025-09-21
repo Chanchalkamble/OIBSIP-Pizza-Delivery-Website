@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart - Pizza Delivery</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pizza Delivery</h1>
+    <nav>
+      <a href="/index.html">Home</a>
+      <a href="/menu.html">Menu</a>
+      <a href="/cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <span id="auth-links">
+        <a href="/login.html" id="login-link">Login</a>
+        <a href="/register.html" id="register-link">Register</a>
+      </span>
+      <span id="user-info" style="display:none;">
+        Welcome, <span id="username"></span> |
+        <button id="logoutBtn" class="btn">Logout</button>
+      </span>
+    </nav>
+  </header>
+
+  <section class="cart container">
+    <h2>Your Cart 🛒</h2>
+    <div id="cart-items"></div>
+    <h3 id="cart-total">Total: ₹0</h3>
+    <button id="checkoutBtn" class="btn">Proceed to Checkout</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Pizza Delivery App</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

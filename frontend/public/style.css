@@ -1,0 +1,424 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  background: #fafafa;
+  color: #333;
+}
+
+/* Navbar */
+header {
+  background: #ff4500;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 1.6rem;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+#auth-links {
+  display: flex;
+  align-items: center;   /* makes them vertically centered like the other links */
+  gap: 15px;             /* spacing between Login and Register */
+}
+#auth-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+#auth-links a:hover {
+  background: white;
+  color: #ff4500;
+}
+
+nav a:hover {
+  background: white;
+  color: #ff4500;
+}
+
+/* Hero Section */
+.hero {
+  background: url("/img/hero-section.jpg")
+              no-repeat center center/cover;
+  color: white;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content {
+  background-color:transparent;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 600px;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  background: #ff4500;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #e63e00;
+}
+
+/* Features Section */
+.features {
+  margin: 50px auto;
+  text-align: center;
+  padding: 20px;
+}
+
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #ff4500;
+}
+
+.features-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 250px;
+  transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+  color: #ff4500;
+}
+
+/* Footer */
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  position: fixed;
+  bottom: 0;
+  width:100%
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .features-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+
+
+/* === Menu Page Styles === */
+.menu {
+  text-align: center;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.menu h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #ff4500;
+}
+
+/* Menu Grid */
+.menu-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Pizza Card */
+.pizza-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  padding: 15px;
+  width: 250px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pizza-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.pizza-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  height: 160px;
+  object-fit: cover;
+}
+
+.pizza-card h3 {
+  color: #ff4500;
+  margin: 10px 0 5px;
+}
+
+.pizza-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.pizza-card .price {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0;
+  font-size: 1.1rem;
+  color: #222;
+}
+
+/* Add to Cart Button */
+.pizza-card .btn {
+  background: #ff4500;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.pizza-card .btn:hover {
+  background: #e63e00;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .menu-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pizza-card {
+    width: 90%;
+  }
+}
+
+
+
+/* Cart Section */
+.cart {
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.cart h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ff4500;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.qty-controls button {
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.cart-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.remove-btn {
+  background: #e63e00;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.remove-btn:hover {
+  background: #b32d00;
+}
+
+.cart-total {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.cart-total h3 {
+  margin-bottom: 10px;
+}
+
+.cart-total .btn {
+  background: #ff4500;
+  padding: 10px 20px;
+  font-size: 1rem;
+}
+
+
+
+/* login */
+/* Form Section */
+.form-section {
+  margin: 50px auto;
+  max-width: 400px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.form-section h2 {
+  margin-bottom: 20px;
+  color: #ff4500;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.form-box .btn {
+  background: #ff4500;
+  padding: 12px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  transition: background 0.3s;
+}
+
+.form-box .btn:hover {
+  background: #e63e00;
+}
+
+.form-text {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.form-text a {
+  color: #ff4500;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+
+/* Register Page Extra Spacing */
+.form-section .form-group input {
+  margin-bottom: 5px;
+}

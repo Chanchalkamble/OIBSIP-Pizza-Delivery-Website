@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Delivery App</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pizza Delivery</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      
+      <!-- 🔥 Auth Links -->
+      <span id="auth-links">
+        <a href="login.html" id="login-link">Login</a>
+        <a href="register.html" id="register-link">Register</a>
+      </span>
+      
+      <!-- 🔥 User Info (hidden by default) -->
+      <span id="user-info" style="display:none;">
+        Welcome, <span id="username"></span> |
+        <button id="logoutBtn" class="btn">Logout</button>
+      </span>
+    </nav>
+  </header>
+
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Fresh, Hot & Delicious 🍕</h2>
+      <p>Order your favorite pizza online and get it delivered fast!</p>
+      <a href="menu.html" class="btn">Order Now</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features container">
+    <h2>Why Choose Us?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>🔥 Freshly Baked</h3>
+        <p>Every pizza is made with fresh dough and ingredients.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Delivered within 30 minutes, hot and fresh.</p>
+      </div>
+      <div class="feature-card">
+        <h3>💳 Easy Payment</h3>
+        <p>Secure payment options online or on delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Pizza Delivery App. All Rights Reserved.</p>
+  </footer>
+
+  <!-- 🔥 Script to handle auth & cart count -->
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>
